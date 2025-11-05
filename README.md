@@ -1,111 +1,188 @@
-# Frontend Mentor - Loopstudios landing page solution
+# Frontend Mentor - Loopstudios Landing Page Solution
 
-This is a solution to the [Loopstudios landing page challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/loopstudios-landing-page-N88J5Onjw). Frontend Mentor challenges help you improve your coding skills by building realistic projects. 
+This is a solution to the [Loopstudios landing page challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/loopstudios-landing-page-N88J5Onjw). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Table of contents
+## Table of Contents
 
 - [Overview](#overview)
-  - [The challenge](#the-challenge)
-  - [Screenshot](#screenshot)
+  - [The Challenge](#the-challenge)
   - [Links](#links)
-- [My process](#my-process)
-  - [Built with](#built-with)
-  - [What I learned](#what-i-learned)
-  - [Continued development](#continued-development)
-  - [Useful resources](#useful-resources)
+- [My Process](#my-process)
+  - [Built With](#built-with)
+  - [What I Learned](#what-i-learned)
+  - [Continued Development](#continued-development)
+  - [Useful Resources](#useful-resources)
 - [Author](#author)
-- [Acknowledgments](#acknowledgments)
-
-**Note: Delete this note and update the table of contents based on what sections you keep.**
 
 ## Overview
 
-### The challenge
+### The Challenge
 
 Users should be able to:
 
 - View the optimal layout for the site depending on their device's screen size
 - See hover states for all interactive elements on the page
-
-### Screenshot
-
-![](./screenshot.jpg)
-
-Add a screenshot of your solution. The easiest way to do this is to use Firefox to view your project, right-click the page and select "Take a Screenshot". You can choose either a full-height screenshot or a cropped one based on how long the page is. If it's very long, it might be best to crop it.
-
-Alternatively, you can use a tool like [FireShot](https://getfireshot.com/) to take the screenshot. FireShot has a free option, so you don't need to purchase it. 
-
-Then crop/optimize/edit your image however you like, add it to your project, and update the file path in the image above.
-
-**Note: Delete this note and the paragraphs above when you add your screenshot. If you prefer not to add a screenshot, feel free to remove this entire section.**
+- Open and close the mobile navigation menu
 
 ### Links
 
-- Solution URL: [Add solution URL here](https://your-solution-url.com)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
+- Solution URL: [GitHub Repository](https://github.com/noob-coder6/loopstudios-landing-page.git)
+- Live Site URL: [Live Demo](https://noob-coder6.github.io/loopstudios-landing-page/)
 
-## My process
+## My Process
 
-### Built with
+### Built With
 
 - Semantic HTML5 markup
-- CSS custom properties
-- Flexbox
-- CSS Grid
+- CSS custom properties (CSS variables)
+- Flexbox for layout alignment
+- CSS Grid for complex layouts
 - Mobile-first workflow
-- [React](https://reactjs.org/) - JS library
-- [Next.js](https://nextjs.org/) - React framework
-- [Styled Components](https://styled-components.com/) - For styles
+- Vanilla JavaScript for interactivity
+- CSS pseudo-elements (::before, ::after)
+- CSS transitions for smooth animations
 
-**Note: These are just examples. Delete this note and replace the list above with your own choices**
+### What I Learned
 
-### What I learned
+This project helped me solidify my understanding of several key CSS concepts:
 
-Use this section to recap over some of your major learnings while working through this project. Writing these out and providing code samples of areas you want to highlight is a great way to reinforce your own knowledge.
+#### 1. CSS Pseudo-elements for Interactive Effects
 
-To see how you can add code snippets, see below:
+I learned how to create animated underline effects using `::after` pseudo-elements:
 
-```html
-<h1>Some HTML code I'm proud of</h1>
-```
 ```css
-.proud-of-this-css {
-  color: papayawhip;
+.header__nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background-color: var(--clr-white);
+  transition: width 0.3s ease;
+}
+
+.header__nav-link:hover::after {
+  width: 40%;
 }
 ```
+
+This creates a smooth growing underline effect from the center when hovering over navigation links.
+
+#### 2. Full-Screen Mobile Menu with Position Fixed
+
+Creating an overlay mobile menu that covers the entire screen:
+
+```css
+.header__nav {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--clr-black);
+  padding: 4rem 1.5rem;
+}
+
+.header__nav.open {
+  display: block;
+}
+```
+
+JavaScript toggles the `.open` class to show/hide the menu.
+
+#### 3. Image Overlays with Gradient Effects
+
+Using `::before` pseudo-elements to create gradient overlays on images:
+
+```css
+.creation-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  z-index: 1;
+  transition: background-color 0.3s ease;
+}
+
+.creation-item:hover::before {
+  background-color: rgba(255, 255, 255, 0.7);
+}
+```
+
+This creates a dark-to-light gradient that transforms to a white overlay on hover.
+
+#### 4. Overlapping Layouts with Position Absolute
+
+Creating the overlapping text box on the "About" section for desktop:
+
+```css
+.about__content {
+  position: absolute;
+  bottom: 6rem;
+  right: 0;
+  background-color: var(--clr-white);
+  padding: 6rem 6rem 0 6rem;
+  width: 50%;
+}
+```
+
+The text box overlaps the bottom-right corner of the image, creating a modern layout.
+
+#### 5. CSS Grid for Footer Layout
+
+Using CSS Grid with named template areas for complex layouts:
+
+```css
+.footer .container {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "logo nav"
+    "socials copyright";
+  align-items: center;
+  row-gap: 1.5rem;
+}
+```
+
+This creates a clean 2-column, 2-row layout that's easy to maintain.
+
+#### 6. Mobile Menu JavaScript Implementation
+
+Simple but effective toggle functionality:
+
 ```js
-const proudOfThisFunc = () => {
-  console.log('🎉')
-}
+menuOpenBtn.addEventListener('click', () => {
+    navMenu.classList.add('open');
+    menuOpenBtn.style.display = 'none';
+    menuCloseBtn.style.display = 'block';
+});
 ```
 
-If you want more help with writing markdown, we'd recommend checking out [The Markdown Guide](https://www.markdownguide.org/) to learn more.
+### Continued Development
 
-**Note: Delete this note and the content within this section and replace with your own learnings.**
+Areas I want to focus on in future projects:
 
-### Continued development
+- **CSS Animations**: Explore more complex keyframe animations for entrance effects
+- **Accessibility**: Add proper focus states and keyboard navigation for mobile menu
+- **Performance**: Optimize images with modern formats (WebP, AVIF)
+- **Advanced Grid**: Experiment with more complex CSS Grid layouts
+- **JavaScript**: Implement smooth scroll behavior and add scroll-triggered animations
+- **Responsive Images**: Better utilize `<picture>` element for art direction
 
-Use this section to outline areas that you want to continue focusing on in future projects. These could be concepts you're still not completely comfortable with or techniques you found useful that you want to refine and perfect.
+### Useful Resources
 
-**Note: Delete this note and the content within this section and replace with your own plans for continued development.**
-
-### Useful resources
-
-- [Example resource 1](https://www.example.com) - This helped me for XYZ reason. I really liked this pattern and will use it going forward.
-- [Example resource 2](https://www.example.com) - This is an amazing article which helped me finally understand XYZ. I'd recommend it to anyone still learning this concept.
-
-**Note: Delete this note and replace the list above with resources that helped you during the challenge. These could come in handy for anyone viewing your solution or for yourself when you look back on this project in the future.**
+- [MDN - CSS Pseudo-elements](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements) - Comprehensive guide to ::before and ::after
+- [CSS-Tricks - A Complete Guide to Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/) - My go-to reference for Flexbox
+- [CSS-Tricks - A Complete Guide to Grid](https://css-tricks.com/snippets/css/complete-guide-grid/) - Helped me understand CSS Grid layout
+- [Google Fonts](https://fonts.google.com/) - Used Alata and Josefin Sans fonts
+- [MDN - Position](https://developer.mozilla.org/en-US/docs/Web/CSS/position) - Clarified how absolute and fixed positioning work
 
 ## Author
 
-- Website - [Add your name here](https://www.your-site.com)
-- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/yourusername)
-- Twitter - [@yourusername](https://www.twitter.com/yourusername)
+- Frontend Mentor - [@noob-coder6e](https://www.frontendmentor.io/profile/noob-coder6)
+- GitHub - [@noob-coder6](https://github.com/noob-coder6)
 
-**Note: Delete this note and add/remove/edit lines above based on what links you'd like to share.**
-
-## Acknowledgments
-
-This is where you can give a hat tip to anyone who helped you out on this project. Perhaps you worked in a team or got some inspiration from someone else's solution. This is the perfect place to give them some credit.
-
-**Note: Delete this note and edit this section's content as necessary. If you completed this challenge by yourself, feel free to delete this section entirely.**
+---
